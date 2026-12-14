@@ -73,13 +73,6 @@ textarea:focus {
     margin-right: 18px;
 }
 
-/* 表单底部提示文字 */
-.tip {
-    color: #6B6B66;
-    font-size: 13px;
-    margin: 16px 0 0;
-}
-
 .buttons {
     margin-top: 20px;
 }
@@ -99,7 +92,8 @@ textarea:focus {
 }
 
 .buttons input[type="submit"]:hover {
-    background: #1b1816;
+    background: #c9a45c;
+    color: #1b1816;
 }
 
 .buttons input[type="reset"] {

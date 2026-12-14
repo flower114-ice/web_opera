@@ -1,49 +1,33 @@
+@charset "utf-8";
+
+/*基础 */
 
 body {
     margin: 0;
     color: #ffffff;
-    background:#1b1816;
-    font-family: "微软雅黑", sans-serif;
+    background: #1b1816;
+    font-family: "楷体", sans-serif;
 }
 
-/* 国字框 */
+/* 正文段落：字号与行高 */
+p {
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+/* 整站居中：宽 1000px，左右 margin 为 auto  */
 .site {
-    max-width: 1060px;
-    margin: 0 auto 0;
+    width: 1000px;
+    margin: 0 auto;
     padding: 0 30px 18px;
     background: #1b1816;
-    /* border: 1px solid #EBD3CF; */
-    border-radius: 6px;
-    min-height: 88vh;
 }
 
-/* 页头 */
+
+/*  页头*/
+
 .site-header {
     padding-top: 0;
-}
-
-h1 {
-    /* 标题 */
-    color: black;
-    text-align: center;
-    margin: 0 0 14px;
-    font-family: "楷体", serif;
-    font-size: 40px;
-    font-weight: normal;
-    letter-spacing: 4px;
-    text-shadow: 1px 1px 2px rgba(200, 16, 46, 0.16);
-}
-
-.title-icon {
-    width: 38px;
-    height: 38px;
-    margin-right: 10px;
-    vertical-align: -4px;
-    border-radius: 7px;
-}
-
-.site-header .menu {
-    margin: 0;
 }
 
 hr {
@@ -52,47 +36,43 @@ hr {
     margin: 0 0 20px;
 }
 
-/* 导航条：通栏黑底 + 内部居中 */
+/* 导航条：通栏黑底，内部内容居中 */
 .site-nav {
-    width: 100%;
     background: #000;
-    margin: 0;
 }
 
+/* 高度写死，让左右两块浮动内容装得下（相当于清浮动） */
 .nav-inner {
-    max-width: 1060px;
+    width: 1000px;
+    height: 54px;
     margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 30px;
+    padding: 0 30px;
 }
 
+/* 左侧站点标识：整体左浮动 */
 .nav-brand {
-    display: flex;
-    align-items:center ;
-    gap: 8px;
-    flex: 0 0 auto;
+    float: left;
+    padding-top: 15px;
     white-space: nowrap;
 }
 
 .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: inline-block;
     width: 22px;
     height: 22px;
+    line-height: 20px;
+    text-align: center;
     border: 1px solid #C9A24A;
     border-radius: 3px;
     color: #E3C57B;
     font-family: "楷体", serif;
-    font-size: 14px;
-    line-height: 1;
+    font-size: 18px;
+    vertical-align: -3px;
 }
 
 .nav-brand strong {
     color: #D9B25C;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
     letter-spacing: 2px;
 }
@@ -101,85 +81,113 @@ hr {
     padding-left: 8px;
     border-left: 1px solid #4A4238;
     color: #9A9387;
-    font-size: 12px;
+    font-size: 20px;
     letter-spacing: 1px;
 }
 
+/* 一级菜单：整体右浮动，每一项再左浮动排成一行 */
 .menu {
-    list-style: none;
+    float: right;
+    margin: 0;
     padding: 0;
-    display: flex;
-    flex: 1 1 auto;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
+    list-style: none;
 }
 
 .menu li {
-    flex: 0 0 auto;
-    min-width: 0;
+    float: left;
+    position: relative;
     margin: 0;
 }
 
 .menu a {
     display: block;
-    padding: 14px 14px;
+    padding: 15px 14px;
+    line-height: 24px;
+    font-size: 18px;
     text-align: center;
     color: #B9B2A6;
+    text-decoration: none;
     white-space: nowrap;
 }
 
-.menu a:hover,
-.menu a:focus {
-    background: transparent;
+.menu a:hover {
     color: #E3C57B;
 }
 
-.menu a.active {
+/* 高亮 */
+.menu a.current {
     color: #D4A94F;
     text-decoration: underline;
-    text-decoration-color: #D4A94F;
-    text-underline-offset: 4px;
 }
 
-/* 左侧正文（main） + 右侧页内面板（aside）*/
+/* 二级菜单：默认隐藏，用绝对定位挂在父项下方 */
+.sub-menu {
+    display: none;
+    position: absolute;
+    top: 54px;
+    left: 0;
+    width: 200px;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: #171412;
+    border: 1px solid #3A332B;
+    z-index: 10;
+}
+
+/* 鼠标移入一级项，二级菜单显示 */
+.menu li:hover .sub-menu {
+    display: block;
+}
+
+.sub-menu li {
+    float: none;
+}
+
+.sub-menu li a {
+    padding: 9px 16px;
+    line-height: 1.5;
+    color: #B9B2A6;
+    white-space: normal;
+}
+
+.sub-menu li a:hover {
+    background: #2A241E;
+    color: #E3C57B;
+}
+
+/*  两列布局 */
+
+/* 父元素加 overflow，清浮动 */
 .site-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 238px;
-    grid-template-areas:
-        "gallery gallery"
-        "main panel";
-    column-gap: 28px;
-    align-items: start;
-    padding: 0px 0 8px;
+    overflow: hidden;
+    padding: 0 0 8px;
 }
 
-/* 八图墙 */
-.top-gallery {
-    grid-area: gallery;
-}
-
+/* 左列：正文 */
 main {
-    grid-area: main;
-    min-width: 0;
+    float: left;
+    width: 730px;
 }
 
-/* 本期目录 / 站内速览 / 联系方式 */
+/* 右列：页内面板 */
 .panel {
-    grid-area: panel;
+    float: right;
+    width: 200px;
+    padding: 14px 16px 16px;
     background: #1b1816;
     border: 1px solid #EBD3CF;
     border-radius: 4px;
-    padding: 14px 16px 16px;
 }
 
 .panel-title {
+    margin: 0 0 10px;
+    padding: 0;
+    border: none;
     font-size: 16px;
     font-weight: 700;
     letter-spacing: 2px;
     color: #c9a45c;
-    margin: 0 0 10px;
-    padding: 0;
-    border: none;
 }
 
 .panel-list {
@@ -198,8 +206,7 @@ main {
     text-decoration: none;
 }
 
-.panel-list a:hover,
-.panel-list a:focus {
+.panel-list a:hover {
     text-decoration: underline;
 }
 
@@ -209,18 +216,20 @@ main {
     border-top: 1px dashed #E5C9C4;
     font-size: 13px;
     line-height: 1.7;
-    color: #6B6B66;
+    color: #fbf2efb5;
 }
 
-/* 章节标题  */
+/* 内容  */
+
+/* 章节标题：左侧竖杠 */
 h2 {
-    color: #c9a45c;
-    /* 左侧竖杠 */
-    border-left: 6px solid #c9a45c;
-    /* 字与竖杠间隙 */
-    padding-left: 10px;
     margin-top: 34px;
-    scroll-margin-top: 16px;
+    padding-left: 10px;
+    border-left: 6px solid #c9a45c;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #c9a45c;
 }
 
 section > h2:first-child {
@@ -228,119 +237,32 @@ section > h2:first-child {
 }
 
 h3 {
-    color: #c9a45c;
-    font-size: 16px;
     margin: 22px 0 8px;
+    font-size: 16px;
+    color: #c9a45c;
 }
 
-/* 定义列表  */
+/* 定义列表 */
 dl {
+    margin: 12px 0;
+    padding: 12px 16px;
     background: #1b1816;
     border-left: 4px solid #c9a45c;
-    padding: 12px 16px;
-    margin: 12px 0;
 }
 
 dt {
-    color: #c9a45c;
     margin-top: 8px;
+    color: #c9a45c;
+    font-weight: bold;
 }
 
 dd {
     margin: 4px 0 8px 24px;
-}
-
-/* 目录锚点导航 */
-.toc {
-    background: #FBF2EF;
-    border: 1px solid #EBD3CF;
-    border-radius: 4px;
-    padding: 14px 14px 14px 36px;
-}
-
-.toc a {
-    color: #c9a45c;
-}
-
-/*  返回链接*/
-.back {
-    margin-top: 28px;
-    text-align: center;
-}
-
-.back a {
-    color: #c9a45c;
-    margin-right: 14px;
-}
-
-/*页脚*/
-.site-footer {
-    background: #0f0f0e;
-    color: #fff;
-    text-align: center;
-    margin: 0;
-    padding: 0px 0px 26px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    box-sizing: border-box;
-}
-
-/* 标题行 */
-.footer-title {
-    margin: 0;
-    font-family: "楷体", serif;
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    color: #fff;
-    margin: 26px;
-}
-
-.footer-title em {
-    font-style: normal;
-    color: #D9B25C;
-}
-
-.footer-title .dot {
-    color: #D9B25C;
-    margin: 0 6px;
-}
-
-/* 链接行 */
-.footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 28px;
-}
-
-.footer-nav a {
-    color: #9A9387;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.footer-nav a:hover {
-    color: #E3C57B;
-}
-
-/* 备注行 */
-.footer-note {
-    margin: 0;
-    color: #7C756A;
-    font-size: 12.5px;
     line-height: 1.8;
 }
 
-.footer-note a {
-    color: #9A9387;
-}
+/* 首屏 */
 
-/* 影片联动页 */
-
-/*首屏 */
 .hero {
     margin: 0 0 20px;
     padding-bottom: 16px;
@@ -348,18 +270,17 @@ dd {
     text-align: center;
 }
 
-.hero iframe,
-.hero img {
+/* 首屏图片与视频居中 */
+.hero img,
+.hero iframe {
     display: block;
     width: 100%;
-    max-width: 100%;
-
     margin: 0 auto;
     border: none;
 }
 
 .hero iframe {
-    aspect-ratio: 16 / 9;
+    height: 560px;
 }
 
 .hero figcaption {
@@ -368,28 +289,29 @@ dd {
     color: #6B6B66;
 }
 
-/*名场*/
+/* 卡片 */
 .scene-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    overflow: hidden;
     margin: 16px 0 6px;
 }
 
 .card {
+    float: left;
+    width: 197px;
+    margin: 0 16px 16px 0;
+    padding: 14px 14px 10px;
     background: #FFF5F0;
     border: 1px solid #EBD3CF;
     border-top: 4px solid #c9a45c;
     border-radius: 6px;
-    padding: 14px 14px 10px;
 }
 
 .card h3 {
+    margin: 0 0 8px;
     font-size: 17px;
     font-weight: 600;
     letter-spacing: 2px;
     color: #c9a45c;
-    margin: 0 0 8px;
 }
 
 .card ul {
@@ -403,10 +325,11 @@ dd {
     color: #4A4A45;
 }
 
-/*演出表*/
+
+/* 表格 */
+
 .table-wrap {
     margin: 16px 0 8px;
-    overflow-x: auto;
 }
 
 table {
@@ -417,21 +340,12 @@ table {
     line-height: 1.7;
 }
 
-caption {
-    caption-side: top;
-    padding: 4px 0 10px;
-    text-align: center;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #c9a45c;
-}
-
 thead th {
+    padding: 10px 12px;
     background: #c9a45c;
+    border: 1px solid #c9a45c;
     color: #FFF5F0;
     font-weight: 600;
-    padding: 10px 12px;
-    border: 1px solid #c9a45c;
     text-align: left;
     white-space: nowrap;
 }
@@ -440,24 +354,25 @@ tbody th {
     width: 72px;
     padding: 10px 8px;
     background: #FBF2EF;
+    border: 1px solid #EEDAD6;
     color: #c9a45c;
     font-weight: 600;
     text-align: center;
-    border: 1px solid #EEDAD6;
 }
 
 tbody td {
     padding: 10px 12px;
     border: 1px solid #EEDAD6;
-    vertical-align: top;
     color: #3A3A36;
+    vertical-align: top;
 }
 
+/* 隔行浅底色 */
 tbody tr:nth-child(even) td {
     background: #FFFBF9;
 }
 
-/* 单元格内的多行说明 */
+/* 单元格里的多行说明 */
 .cell-list {
     margin: 0;
     padding-left: 18px;
@@ -467,216 +382,93 @@ tbody tr:nth-child(even) td {
     margin: 2px 0;
 }
 
-.cell-list ul {
-    margin: 2px 0 0;
-    padding-left: 16px;
-}
 
-/*八图墙*/
+/*  八图墙  */
+
+/* 四张一行 */
 .show-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px 14px;
+    overflow: hidden;
     margin: 12px 0 6px;
+    padding: 0;
+    list-style: none;
 }
 
-.show-grid figure {
-    margin: 0;
+.show-grid li {
+    float: left;
+    width: 170px;
+    margin: 0 10px 10px 0;
     text-align: center;
 }
 
+/* object-fit 让图片按比例填满 */
 .show-grid img {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
+    height: 96px;
     object-fit: cover;
     border: 1px solid #E4D6CC;
     border-radius: 3px;
-    box-shadow: 0 1px 4px rgba(90, 50, 45, .08);
-    transition: transform .18s ease, box-shadow .18s ease;
 }
 
+/* 悬停放大 */
 .show-grid img:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(200, 16, 46, .18);
+    -webkit-transform: scale(1.05);
+    transform: scale(1.05);
 }
 
-.show-grid figcaption {
-    margin-top: 7px;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: #4A4A45;
-}
 
-/* 八图墙点击放大 */
-.gallery-thumb {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: zoom-in;
-}
+/* 页脚  */
 
-.gallery-thumb:focus-visible {
-    outline: 2px solid #C8102E;
-    outline-offset: 3px;
-    border-radius: 3px;
-}
-
-.zoom-hint {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    padding: 3px 8px;
-    border-radius: 2px;
-    background: rgba(23, 20, 18, .78);
+.site-footer {
+    padding: 0 0 26px;
+    background: #0f0f0e;
     color: #fff;
-    font-size: 12px;
-    letter-spacing: 1px;
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity .18s ease, transform .18s ease;
-    pointer-events: none;
-}
-
-.gallery-thumb:hover .zoom-hint,
-.gallery-thumb:focus-visible .zoom-hint {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.image-dialog {
-    width: min(92vw, 1200px);
-    max-width: none;
-    max-height: 92vh;
-    padding: 0;
-    border: 0;
-    border-radius: 6px;
-    background: #171412;
-    color: #EBD3CF;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, .55);
-}
-
-.image-dialog::backdrop {
-    background: rgba(12, 10, 9, .82);
-    backdrop-filter: blur(4px);
-}
-
-.image-dialog__figure {
-    margin: 0;
-}
-
-.image-dialog__img {
-    display: block;
-    width: 100%;
-    max-height: calc(92vh - 56px);
-    object-fit: contain;
-    background: #000;
-    cursor: zoom-out;
-}
-
-.image-dialog__caption {
-    padding: 10px 16px 14px;
     text-align: center;
-    font-size: 14px;
-    color: #E4D6CC;
 }
 
-.image-dialog__close {
-    position: absolute;
-    top: -14px;
-    right: -14px;
-    z-index: 1;
-    width: 38px;
-    height: 38px;
-    border: 1px solid #EBD3CF;
-    border-radius: 50%;
-    background: #1b1816;
-    color: #EBD3CF;
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.image-dialog__close:hover {
-    background: #C8102E;
-    border-color: #C8102E;
-}
-
-
-
-nav ul ul { display: none; position: absolute; top: 100%; left: 0;
-            list-style: none;
-            width: 180px; background: #171412; padding: 4px 0;
-            border: 1px solid #3A332B;
-            box-shadow: 0 6px 14px rgba(0,0,0,.35); z-index: 10; }
-
-/* 3.4 鼠标停在一级项上 → 二级显示（> 限定直接子元素） */
-nav > ul > li:hover > ul {
-     display: block;
-     }
-nav > ul > li {
-    position: relative;
- }
-/* 3.5 二级项竖排 + 文字配色 */
-nav ul ul li { 
-    float: none; 
-}
-nav ul ul li a {
-    display: block; height: 36px; line-height: 36px;
-                 padding: 0 16px; color: #B9B2A6; text-decoration: none;
-                }
-nav ul ul li a:hover { 
-    background: #2A241E; color: #E3C57B;
- }
-
-
-/* ---------- 字体样式：字体系列、字号、字重、字距、行高、文字效果 ---------- */
-
-h2 {
-    font-size: 22px;
+.footer-title {
+    margin: 0;
+    padding: 26px 0 6px;
+    font-family: "楷体", serif;
+    font-size: 20px;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 3px;
+    color: #fff;
 }
 
-/* 导航条文字 */
-.menu a {
-    font-size: 15px;
-    text-decoration: none;
+.footer-title em {
+    font-style: normal;
+    color: #D9B25C;
 }
 
-/* 目录（锚点导航） */
-.toc {
-    line-height: 2;
+.footer-title .dot {
+    margin: 0 6px;
+    color: #D9B25C;
 }
 
-.toc a {
-    text-decoration: none;
+.footer-nav {
+    padding-bottom: 6px;
 }
 
-.toc a:hover {
-    text-decoration: underline;
-}
-
-/* 定义列表 */
-dt {
-    font-weight: bold;
-}
-
-dd {
-    line-height: 1.8;
-}
-
-/* 小字提示 */
-.poster .tip {
-    font-size: 13px;
-}
-
-/* 底部与返回链接 */
-footer,
-.back {
+.footer-nav a {
+    display: inline-block;
+    margin: 0 14px;
     font-size: 14px;
+    color: #9A9387;
+    text-decoration: none;
+}
+
+.footer-nav a:hover {
+    color: #E3C57B;
+}
+
+.footer-note {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #7C756A;
+}
+
+.footer-note a {
+    color: #9A9387;
 }

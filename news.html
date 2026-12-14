@@ -21,8 +21,8 @@
                         <li><a href="index.html">首页</a></li>
                         <li><a href="introduce.html">昆曲科普</a></li>
                         <li>
-                            <a href="news.html">影片联动</a>
-                            <ul>
+                            <a href="news.html" class="current">影片联动</a>
+                            <ul class="sub-menu">
                                 <li><a href="#item1">影片简介与创作立意</a></li>
                                 <li><a href="#item2">名场面赏析</a></li>
                                 <li><a href="#item3">剧情隐喻</a></li>
@@ -41,7 +41,7 @@
 
                <!-- 国字上横：页头（标题 + 主导航） -->
                <header class="site-header">
-                <!-- <h1><img class="title-icon" src="images/kunqu-heritage-icon.svg" alt="非物质文化遗产·昆曲印章图标">中国非物质文化遗产 · 昆曲</h1> -->
+
     
                 
                 <hr>
@@ -52,7 +52,7 @@
                         title="《吉时已到》昆曲主题视频" allowfullscreen="true" scrolling="no" frameborder="0">
                 </iframe>
                     <figcaption>《吉时已到》昆曲主题视频来源 哔哩哔哩</figcaption>
-            <!-- <img src="images/index.png" alt="昆曲主题图片"> -->
+            <!-- <img src="images/index.jpg" alt="昆曲主题图片" width="1060" height="477"> -->
             </figure>
 
         <!-- 国字中部：左边正文，右边页内面板 -->
@@ -63,42 +63,16 @@
             <main>
                 <!-- 页面顶部的剧照（八图墙） -->
                 <section class="top-gallery" aria-label="本周剧目剧照">
-                    <div class="show-grid">
-                        <figure>
-                            <img src="images/show8.jpg" alt="8" width="1200" height="675"
-                                loading="lazy">
-                        
-                        </figure>
-                        <figure>
-                            <img src="images/show2.jpg" alt="2" width="1200" height="675"
-                                loading="lazy">
-                        
-                        </figure>
-                        <figure>
-                            <img src="images/show3.jpg" alt="3" width="1200" height="675" loading="lazy">
-                        
-                        </figure>
-                        <figure>
-                            <img src="images/show4.jpg" alt="4" width="1200" height="675" loading="lazy">
-                            
-                        </figure>
-                        <figure>
-                            <img src="images/show5.jpg" alt="5" width="1200" height="675" loading="lazy">
-                            
-                        </figure>
-                        <figure>
-                            <img src="images/show6.jpg" alt="6" width="1200" height="675" loading="lazy">
-                        
-                        </figure>
-                        <figure>
-                            <img src="images/show7.jpg" alt="7" width="1200" height="675" loading="lazy">
-                        
-                        </figure>
-                        <figure>
-                            <img src="images/show1.jpg" alt="1" width="1200" height="675" loading="lazy">
-                            
-                        </figure>
-                    </div>
+                    <ul class="show-grid">
+                        <li><img src="images/show1.jpg" alt="《吉时已到》剧照 1" width="1200" height="675"></li>
+                        <li><img src="images/show2.jpg" alt="《吉时已到》剧照 2" width="1200" height="675"></li>
+                        <li><img src="images/show3.jpg" alt="《吉时已到》剧照 3" width="1200" height="675"></li>
+                        <li><img src="images/show4.jpg" alt="《吉时已到》剧照 4" width="1200" height="675"></li>
+                        <li><img src="images/show5.jpg" alt="《吉时已到》剧照 5" width="1200" height="675"></li>
+                        <li><img src="images/show6.jpg" alt="《吉时已到》剧照 6" width="1200" height="675"></li>
+                        <li><img src="images/show7.jpg" alt="《吉时已到》剧照 7" width="1200" height="675"></li>
+                        <li><img src="images/show8.jpg" alt="《吉时已到》剧照 8" width="1200" height="675"></li>
+                    </ul>
                 </section>
                 <section aria-labelledby="item1">
                     <h2 id="item1">一 · 影片简介与创作立意</h2>
@@ -211,7 +185,7 @@
                     <li><a href="#item3">剧情隐喻：“吉时”与传统文化苏醒</a></li>
                     <li><a href="#item4">昆曲美学赏析：戏服、身段、声腔</a></li>
                     <li><a href="#item5">影片热评与国风氛围</a></li>
-                    <li><a href="#item6">本周演出安排</a></li>
+                    <li><a href="guide.html#item6">本周演出安排</a></li>
                 </ol>
             </aside>
 
@@ -237,61 +211,7 @@
     </p>
     </footer>
 
-    <dialog class="image-dialog" id="galleryDialog" aria-label="剧照大图">
-        <button class="image-dialog__close" type="button" aria-label="关闭大图">×</button>
-        <figure class="image-dialog__figure">
-            <img class="image-dialog__img" alt="">
-            <figcaption class="image-dialog__caption"></figcaption>
-        </figure>
-    </dialog>
 
-    <script>
-        (function () {
-            const dialog = document.getElementById('galleryDialog');
-            const modalImg = dialog.querySelector('.image-dialog__img');
-            const modalCaption = dialog.querySelector('.image-dialog__caption');
-            const closeBtn = dialog.querySelector('.image-dialog__close');
-
-            function openDialog(img) {
-                modalImg.src = img.currentSrc || img.src;
-                modalImg.alt = img.alt;
-                modalCaption.textContent = '剧照 ' + img.alt + ' · 点击图片或按 Esc 关闭';
-                dialog.showModal();
-            }
-
-            function closeDialog() {
-                dialog.close();
-            }
-
-            document.querySelectorAll('.show-grid img').forEach(function (img) {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'gallery-thumb';
-                button.setAttribute('aria-label', '放大查看剧照 ' + img.alt);
-
-                img.replaceWith(button);
-                button.appendChild(img);
-
-                const hint = document.createElement('span');
-                hint.className = 'zoom-hint';
-                hint.setAttribute('aria-hidden', 'true');
-                hint.textContent = '点击放大';
-                button.appendChild(hint);
-
-                button.addEventListener('click', function () {
-                    openDialog(img);
-                });
-            });
-
-            closeBtn.addEventListener('click', closeDialog);
-            modalImg.addEventListener('click', closeDialog);
-            dialog.addEventListener('click', function (event) {
-                if (event.target === dialog) {
-                    closeDialog();
-                }
-            });
-        })();
-    </script>
 
 </body>
 
