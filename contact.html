@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 · 结语 · 古韵昆曲</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/form.css">
+</head>
+
+<body>
+    <nav class="site-nav" aria-label="主导航">
+        <div class="nav-inner">
+
+                <div class="nav-brand">
+                    <span class="brand-mark">遗</span>
+                    <strong>非遗</strong>
+                    <span class="brand-sub">中国非物质文化遗产</span>
+                </div>
+                <ul class="menu">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="introduce.html">昆曲科普</a></li>
+                    <li>
+                        <a href="news.html">影片联动</a>
+                       <ul>
+                            <li><a href="#item1">影片简介与创作立意</a></li>
+                            <li><a href="#item2">名场面赏析</a></li>
+                            <li><a href="#item3">剧情隐喻</a></li>
+                            <li><a href="#item4">美学赏析</a></li>
+                            <li><a href="#item5">影片热评</a></li>
+                        </ul>
+                        
+                    </li>
+                    <li><a href="guide.html">栏目导览</a></li>
+                    <li><a href="contact.html">关于我们</a></li>
+                </ul>
+                    </div>
+    </nav>
+
+    <div class="site" id="top">
+
+        <!-- 国字上横：页头（标题 + 主导航） -->
+        <header class="site-header">
+
+        
+            <hr>
+        </header>
+        <figure class="hero">
+            <img src="images/index.png" alt="昆曲主题图片">
+        </figure>
+
+        <!-- 国字中部：左边正文，右边页内面板 -->
+        <div class="site-body">
+
+            <main>
+                <section aria-labelledby="c1">
+                    <h2 id="c1">建站初衷</h2>
+                    <p>
+                        建这个网站，源于一部微电影带来的触动：原来传统戏曲离我们并不远，
+                        只差一个被看见的机会。我们希望以《吉时已到》为入口，
+                        把昆曲的历史、技艺与美学讲给更多同龄人听，让国风不止于滤镜和标签，
+                        而真正落在六百年的文化本身。
+                    </p>
+                </section>
+
+                <section aria-labelledby="c2">
+                    <h2 id="c2">关于传统文化年轻化传播的一点感悟</h2>
+                    <p>
+                        年轻人不是不喜欢传统，而是缺少“第一次遇见”的契机。
+                        一条短视频、一部微电影、一句水磨调，都可能成为那扇门。
+                        门后的路需要耐心的科普与真诚的赏析——热度负责遇见，深度负责留下。
+                    </p>
+                </section>
+
+                <section aria-labelledby="c3">
+                    <h2 id="c3">昆曲雅集 · 观影分享会报名表</h2>
+                    <p>请如实填写以下信息，我们会通过电话或邮件与您确认报名结果。</p>
+
+                    <form action="#" method="post">
+                        <fieldset>
+                            <legend>基本信息</legend>
+
+                            <div class="row">
+                                <label for="name">姓名</label>
+                                <input type="text" id="name" name="name" placeholder="请输入真实姓名" required>
+                            </div>
+
+                            <div class="row inline">
+                                <span class="label">性别</span>
+                                <input type="radio" id="male" name="gender" value="male" checked>
+                                <label for="male">男</label>
+                                <input type="radio" id="female" name="gender" value="female">
+                                <label for="female">女</label>
+                            </div>
+
+                            <div class="row">
+                                <label for="birth">出生年月</label>
+                                <input type="date" id="birth" name="birth">
+                            </div>
+
+                            <div class="row">
+                                <label for="phone">手机号码</label>
+                                <input type="tel" id="phone" name="phone" placeholder="如 13800001234" required>
+                            </div>
+
+                            <div class="row">
+                                <label for="email">电子邮箱</label>
+                                <input type="email" id="email" name="email" placeholder="如 name@example.com">
+                            </div>
+
+                            <div class="row">
+                                <label for="city">所在城市</label>
+                                <input type="text" id="city" name="city" placeholder="如 苏州市">
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>报名信息</legend>
+
+                            <div class="row">
+                                <label for="program">体验项目</label>
+                                <select id="program" name="program">
+                                    <option value="changqiang">水磨调唱腔初体验（气息、吐字与润腔）</option>
+                                    <option value="shenduan">身段与水袖入门（台步、圆场、水袖）</option>
+                                    <option value="mudanting">《牡丹亭》折子戏赏析</option>
+                                    <option value="guanying">《吉时已到》观影与主题分享</option>
+                                </select>
+                            </div>
+
+                            <div class="row inline">
+                                <span class="label">昆曲基础</span>
+                                <input type="radio" id="level0" name="level" value="0" checked>
+                                <label for="level0">零基础</label>
+                                <input type="radio" id="level1" name="level" value="1">
+                                <label for="level1">略有了解</label>
+                                <input type="radio" id="level2" name="level" value="2">
+                                <label for="level2">有戏曲学习经历</label>
+                            </div>
+
+                            <div class="row inline">
+                                <span class="label">可参加时段</span>
+                                <input type="checkbox" id="day1" name="day" value="mon">
+                                <label for="day1">周一</label>
+                                <input type="checkbox" id="day2" name="day" value="tue">
+                                <label for="day2">周二</label>
+                                <input type="checkbox" id="day3" name="day" value="wed">
+                                <label for="day3">周三</label>
+                                <input type="checkbox" id="day4" name="day" value="thu">
+                                <label for="day4">周四</label>
+                                <input type="checkbox" id="day5" name="day" value="fri">
+                                <label for="day5">周五</label>
+                            </div>
+
+                            <div class="row">
+                                <label for="intro">自我介绍</label>
+                                <textarea id="intro" name="intro"
+                                    placeholder="可填写想体验的内容、看过《吉时已到》后的感受或其他想说的话"></textarea>
+                            </div>
+                        </fieldset>
+
+                        <div class="buttons">
+                            <input type="submit" value="提交报名">
+                            <input type="reset" value="重填">
+                        </div>
+                    </form>
+                </section>
+
+                <section aria-labelledby="c4">
+                    <h2 id="c4">其他联系方式</h2>
+                    <dl>
+                        <dt>交流邮箱</dt>
+                        <dd><a href="mailto:kunqu@example.com">3254574473@qq.com</a></dd>
+
+                        <dt>咨询电话</dt>
+                        <dd>166-9211-0835（工作日 9:00—17:00）</dd>
+
+                        <dt>雅集地点</dt>   
+                        <dd>昆曲雅集教室 ·10号楼201</dd>
+                    </dl>
+                </section>
+
+                <section aria-labelledby="c5">
+                    <h2 id="c5">参考资料</h2>
+                    <ul>
+                        <li>微电影《吉时已到》官方发布内容（抖音）</li>
+                        <li>联合国教科文组织“人类口述和非物质遗产代表作”名录（昆曲，2001 年入选）</li>
+                        <li>纪录片《昆曲六百年》</li>
+                        <li>中国昆曲博物馆公开资料</li>
+                        <li>《牡丹亭》《长生殿》通行整理本</li>
+                    </ul>
+                </section>
+            </main>
+
+            <!-- 页内面板：联系方式 -->
+            <aside class="panel" aria-labelledby="t-aside">
+                <h2 class="panel-title" id="t-aside">联系方式</h2>
+                <ol class="panel-list">
+                    <li><a href="#c3">雅集报名表</a></li>
+                    <li><a href="#c4">交流邮箱与电话</a></li>
+                    <li><a href="#c4">雅集地点</a></li>
+                    <li><a href="#c5">参考资料</a></li>
+                </ol>
+                <p class="panel-note">报名表提交后 2 个工作日内回复；想先了解昆曲，可先看「昆曲科普」。</p>
+            </aside>
+
+        </div>
+
+</div>
+
+    
+
+    <footer class="site-footer">
+    <p class="footer-title">古韵昆曲 <span class="dot">·</span> <em>《吉时已到》联动主题网站</em></p>
+    <nav class="footer-nav" aria-label="页脚导航">
+    <a href="index.html">首页</a>
+    <a href="introduce.html">昆曲科普</a>
+    <a href="news.html">影片联动</a>
+    <a href="guide.html">栏目导览</a>
+    <a href="contact.html">关于我们</a>
+    </nav>
+    <p class="footer-note">© 2026 古韵昆曲 · 资料来自互联网，如对内容有意见或建议，请联系
+    <a href="mailto:kunqu@example.com">kunqu@example.com</a>
+    </p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+/* 报名表单相关样式contact.html */
+
+form {
+    background: #302d2b;
+    border: 1px solid #EBD3CF;
+    border-radius: 4px;
+    padding: 6px 20px 20px;
+}
+
+fieldset {
+    border: 1px solid #E5B9B2;
+    border-radius: 4px;
+    margin: 18px 0 0;
+    padding: 12px 18px 18px;
+}
+
+legend {
+    color: #d4a94f;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.row {
+    margin: 12px 0;
+}
+
+label {
+    display: inline-block;
+    min-width: 92px;
+    vertical-align: top;
+    font-size: 15px;
+}
+
+.label {
+    display: inline-block;
+    min-width: 92px;
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    padding: 6px 8px;
+    border: 1px solid #DBA9A1;
+    border-radius: 3px;
+    min-width: 240px;
+}
+
+textarea {
+    min-width: 320px;
+    min-height: 80px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #1b1816;
+    outline-offset: 1px;
+}
+
+.inline label {
+    min-width: auto;
+    margin-right: 18px;
+}
+
+/* 表单底部提示文字 */
+.tip {
+    color: #6B6B66;
+    font-size: 13px;
+    margin: 16px 0 0;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+.buttons input {
+    padding: 9px 26px;
+    font-size: 15px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-right: 12px;
+}
+
+.buttons input[type="submit"] {
+    background: #1b1816;
+    color: #FFF5F0;
+}
+
+.buttons input[type="submit"]:hover {
+    background: #1b1816;
+}
+
+.buttons input[type="reset"] {
+    background: #DDD9D0;
+    color: #3E3E3A;
+}
