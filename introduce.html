@@ -19,7 +19,15 @@
                 </div>
                 <ul class="menu">
                     <li><a href="index.html">首页</a></li>
-                    <li><a href="introduce.html" class="current">昆曲科普</a></li>
+                    <li>
+                        <a href="introduce.html" class="current">昆曲科普</a>
+                        <ul class="sub-menu">
+                            <li><a href="introduce.html#s1">昆曲简介</a></li>
+                            <li><a href="introduce.html#s2">六百年发展脉络</a></li>
+
+                        </ul>
+                    
+                    </li>
                     <li>
                         <a href="news.html">影片联动</a>
                        <ul class="sub-menu">
@@ -39,7 +47,7 @@
 
     <div class="site" id="top">
 
-        <!-- 国字上横：页头（标题 + 主导航） -->
+        <!--标题 + 主导航 -->
         <header class="site-header">
             <hr>
         </header>
@@ -47,7 +55,7 @@
                     <img src="images/index.jpg" alt="昆曲主题图片" width="1060" height="477">
                 </figure>
 
-        <!-- 国字中部：左边正文，右边页内面板 -->
+        <!-- 左边正文，右边面板 -->
         <div class="site-body">
 
             <main>
@@ -135,7 +143,7 @@
 
             </main>
 
-            <!-- 页内面板：本页目录 -->
+            <!-- 本页目录 -->
             <aside class="panel" aria-labelledby="t-aside">
                 <h2 class="panel-title" id="t-aside">本页导航</h2>
                 <ol class="panel-list">
@@ -156,6 +164,7 @@
 
     <footer class="site-footer">
     <p class="footer-title">古韵昆曲 <span class="dot">·</span> <em>《吉时已到》联动主题网站</em></p>
+    <!-- aria-label 用于无障碍阅读-->
     <nav class="footer-nav" aria-label="页脚导航">
     <a href="index.html">首页</a>
     <a href="introduce.html">昆曲科普</a>
